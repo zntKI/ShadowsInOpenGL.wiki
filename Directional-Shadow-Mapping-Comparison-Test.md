@@ -53,10 +53,15 @@ Deciding the best sample amount considering visual quality and performance heavi
 
 **Implementation:**
 
-The way I thought of implementing a more advanced PCF solution was to generate 'sample amount' number of offset vectors that all have their origin at the current fragment position but each points in a different direction depending on the overall number of offset vectors. This could be hard to understand by only reading it so here is a picture on the left:
+The way I thought of implementing a more advanced PCF solution was to generate 'sample amount' number of offset vectors that all have their origin at the current fragment position but each points in a different direction depending on the overall number of offset vectors. This could be hard to understand by only reading it so please take a look at the first image:
 
 <img src="https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/AdvancedPCFExplanation.png" alt="Advanced PCF Explanation image" width="400"/>
 <img src="https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/AdvancedPCFExplanation2.png" alt="Advanced PCF Explanation 2 image" width="400"/>
 
-In the image on the right you can see the process in action: What neighboring fragments are sampled and how much influence does each of them has on the final shadow amount is determined by the amount of samples a.k.a their density.
+In the second image you can see the process in action: What neighboring texels are sampled and how much influence does each of them has on the final shadow amount is determined by the amount of samples a.k.a the density of the offset vectors.
 
+Now, after gaining a basic understanding of how I have implemented my PCF algorithm, we can continue with the analysis and provide the visual result for each sample amount:
+
+![Samples Amount Comparison image](https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/SamplesAmountComparison.png)
+
+You may be wondering why even though we increase the sample amounts, the shadows get progressively less and less smooth. You can probably imagine that by using a higher amount of samples, like 32 for example, the density of the offset vectors increases drastically - 360/32=11.25 deg between each two. Furthermore, since texture resolution is limited by nature, it may happens so that multiple offset vectors may lead to sampling from the same texel of the texture multiple times and so increasing the influence
