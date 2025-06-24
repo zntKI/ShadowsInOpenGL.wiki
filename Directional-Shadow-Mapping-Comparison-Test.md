@@ -32,3 +32,28 @@ This clearly shows that as the texture resolutions get up to great amounts, the 
 The most intriguing part of the chart are the first two resolutions - 1024x1024 and 2048x2048, and in particular how close they are in results compared to the other two. When looking for the respective samples in both resolutions, we can see that they produce results that are within a hundred fps difference. Furthermore, it reveals a clear trend showing that with the growth in samples, the results become closer and closer until becoming almost identical at 12 Samples. This is a crucial finding since higher resolution textures generally tend to produce a lot better visual results - as you can see in the following images:
 
 ![Resolution comparison image](https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/ResComparison.png)
+
+In conclusion, the 2048x2048 texture resolution generally produces a higher quality result with minimal additional cost compared to the 1024x1024, and close to non when using higher amounts of samples like 12.
+
+For all those reasons, I believe the 2048x2048 texture resolution choice is the most reasonable and preferrable out of all observed so far. Hence, we are going to further continue our comparisons using the 2048x2048 resolution: SM2048 (Shadow Map 2048x2048).
+
+## Comparing Wider Range of Sample Amounts with SM2048
+
+For the following test, I am going to take advantage of SM2048 but now use Sample Amounts from 12 to 32 adding 4 each time, so: 12, 16, 20, 24, 28, 32, and again measure the average performance that each combination produces:
+
+![Chart 2 image](https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/Chart2.png)
+
+### Analysis
+
+Looking at the chart, we can see that a logical reduction in FPS can be seen. This is expected as we use more sampling for each and every fragment per render.
+
+However, what's interesting is how the fashion in which the FPS drops. Focusing on the first three sampling amounts, we can deduce that with every increment of sample amounts there is an approximate of 100 FPS drop to the next one. This is a significant difference compared to the second region of the chart, where the average difference seems to be around 50 FPS between sample amounts.
+
+Deciding the best sample amount considering visual quality and performance heavily depends on the given implementation. Therefore, in order to get to a conclusion, I will first briefly explain how I implemented my solution and why given samples amount would make more sense than others.
+
+**Implementation:**
+
+The way I thought of implementing a more advanced PCF solution was to generate 'sample amount' number of offset vectors that all have their origin at the current fragment position but each points in a different direction depending on the overall number of offset vectors. This could be hard to understand by only reading it so here is a picture:
+
+![Advanced PCF Explanation image](https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/AdvancedPCFExplanation.png)
+
