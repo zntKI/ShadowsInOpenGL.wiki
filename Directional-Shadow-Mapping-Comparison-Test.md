@@ -16,8 +16,7 @@ To implement this solution, I relied mainly on [LearnOpenGL](https://learnopengl
 
 ###  Comparing Depth Texture resolutions
 
-For this test, it was tested the shadow map resolutions from low to high: 512×512, 1024×1024, 2048×2048, 4096×4096, 8192×8192; and the resulting performance from using sample amounts of 4, 8, 12 for each resolution:
+For this test, it was tested the shadow map resolutions from low to high: 512×512, 1024×1024, 2048×2048, 4096×4096, 8192×8192; and the resulting performance from using sample amounts of 4, 8, 12 for each resolution.
 
+All samples' length are within the [0, 2 * (1 / Texture_Size)] range due to a random offset being applied to each sample:
 
-
-_All samples' length are within the [0, 2 * (1 / Texture_Size)] range due to a random offset being applied to each sample_
