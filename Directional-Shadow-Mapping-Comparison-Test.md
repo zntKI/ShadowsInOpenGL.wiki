@@ -20,3 +20,15 @@ For this test, it was tested the shadow map resolutions from low to high: 512×5
 
 All samples' length are within the [0, 2 * (1 / Texture_Size)] range due to a random offset being applied to each sample:
 
+![Chart 1 image](https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/Chart1.png)
+
+_The test was conducted in a rather simple scene with just a few cubes and only one directional light (hence the higher fps)_
+
+### Analysis
+
+Logically, the chart shows that with the jump in resolutions and samples used with them, the FPS drops. All resolutions seem to have a similar pattern in reduction of fps as the samples go up, whereas the 8192x8192 one has very similar fps values for all three sample amounts.
+This clearly shows that as the texture resolutions get up to great amounts, the bottleneck stops being the samples themselves but the texture that needs to be processed.
+
+The most intriguing part of the chart are the first two resolutions - 1024x1024 and 2048x2048, and in particular how close they are in results compared to the other two. When looking for the respective samples in both resolutions, we can see that they produce results that are within a hundred fps difference. Furthermore, it reveals a clear trend showing that with the growth in samples, the results become closer and closer until becoming almost identical at 12 Samples. This is a crucial finding since higher resolution textures generally tend to produce a lot better visual results - as you can see in the following images:
+
+![Resolution comparison image](https://github.com/zntKI/ShadowsInOpenGL/blob/main/Media/ResComparison.png)
