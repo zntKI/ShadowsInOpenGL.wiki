@@ -73,4 +73,6 @@ Take for example our SM2048 texture; since it is more of a middle-quality textur
 
 ## Conclusion
 
-To sum up, shadow mapping is an extremely powerful and fun technique to fiddle with. After going deep into all tests, comparisons and analysis, I feel confident enough to assume I have gained a solid grasps of the concepts and techniques, so that I could give an overall recommendation that would suit most needs. For overall balance between performance and good visual quality, I believe that using a 2048x2048 texture resolution with 12 samples is the best option.
+To sum up, shadow mapping is an extremely powerful and fun technique to fiddle with. After going deep into all tests, comparisons and analysis, I feel confident enough to assume I have gained a solid grasps of the concepts and techniques, so that I could give an overall recommendation that would suit most needs. For overall balance between performance and good visual quality, **I believe that using a 2048x2048 texture resolution with 12 samples is the best option**.
+
+For further improvements, I would recommend looking into **Cascaded Shadow Mapping (CSM)** to achieve a more fine-tuned shadow mapping depending on the distance from the camera to a given shadow. I still haven't got to implementing it, but I will for sure do in the future as I can imagine the benefits it comes with.
